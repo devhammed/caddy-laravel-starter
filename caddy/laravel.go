@@ -29,7 +29,10 @@ func (Laravel) CaddyModule() caddy.ModuleInfo {
 }
 
 func (l *Laravel) Provision(ctx caddy.Context) error {
-	app, err := laravel.New(bootstrap.Options())
+	options := bootstrap.Options()
+	options.Logger = ctx.Slogger()
+
+	app, err := laravel.New(options)
 	if err != nil {
 		return err
 	}
