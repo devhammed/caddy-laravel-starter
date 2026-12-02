@@ -1,0 +1,40 @@
+package caddy
+
+import (
+	"app/bootstrap"
+	"os"
+
+	caddycmd "github.com/caddyserver/caddy/v2/cmd"
+	"github.com/spf13/cobra"
+	laravel "go.laravel.com"
+)
+
+func init() {
+	caddycmd.RegisterCommand(caddycmd.Command{
+		Name:  "laravel",
+		Usage: "[command] [arguments...]",
+		Short: "Run Laravel Go console commands",
+		CobraFunc: func(cmd *cobra.Command) {
+			cmd.DisableFlagParsing = true
+
+			cmd.Args = cobra.ArbitraryArgs
+
+			cmd.RunE = func(cmd *cobra.Command, args []string) error {
+				if len(args) == 0 {
+					args = []string{"list"}
+				}
+
+				originalArgs := os.Args
+				defer func() {
+					os.Args = originalArgs
+				}()
+
+				os.Args = append([]string{originalArgs[0]}, args...)
+
+				laravel.Run(bootstrap.Options())
+
+				return nil
+			}
+		},
+	})
+}

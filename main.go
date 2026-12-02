@@ -1,11 +1,13 @@
 package main
 
 import (
-	laravel "go.laravel.com"
+	caddycmd "github.com/caddyserver/caddy/v2/cmd"
 
-	"app/bootstrap"
+	_ "github.com/caddyserver/caddy/v2/modules/standard"
+
+	_ "app/caddy"
 )
 
 func main() {
-	laravel.Run(bootstrap.Options())
+	caddycmd.Main()
 }
