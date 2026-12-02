@@ -39,6 +39,14 @@ func (l *Laravel) Provision(ctx caddy.Context) error {
 	return nil
 }
 
+func (l *Laravel) Cleanup() error {
+	if l.app != nil {
+		return l.app.Close()
+	}
+
+	return nil
+}
+
 func (l *Laravel) ServeHTTP(
 	w http.ResponseWriter,
 	r *http.Request,
@@ -52,5 +60,6 @@ func (l *Laravel) ServeHTTP(
 var (
 	_ caddy.Module                = (*Laravel)(nil)
 	_ caddy.Provisioner           = (*Laravel)(nil)
+	_ caddy.CleanerUpper          = (*Laravel)(nil)
 	_ caddyhttp.MiddlewareHandler = (*Laravel)(nil)
 )
