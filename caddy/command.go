@@ -1,7 +1,6 @@
 package caddy
 
 import (
-	"app/bootstrap"
 	"os"
 
 	caddycmd "github.com/caddyserver/caddy/v2/cmd"
@@ -31,7 +30,7 @@ func init() {
 
 				os.Args = append([]string{originalArgs[0]}, args...)
 
-				laravel.Run(bootstrap.Options())
+				laravel.Run(GetOptions())
 			}
 		},
 	})

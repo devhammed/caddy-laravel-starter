@@ -8,16 +8,32 @@ import (
 	"github.com/caddyserver/caddy/v2/modules/caddyhttp"
 
 	laravel "go.laravel.com"
-
-	"app/bootstrap"
 )
 
-func init() {
-	caddy.RegisterModule(Laravel{})
-}
+type OptionsFactory func() laravel.Options
 
 type Laravel struct {
 	app *laravel.App
+}
+
+var (
+	optionsFactory OptionsFactory
+	_              caddy.Module                = (*Laravel)(nil)
+	_              caddy.Provisioner           = (*Laravel)(nil)
+	_              caddy.CleanerUpper          = (*Laravel)(nil)
+	_              caddyhttp.MiddlewareHandler = (*Laravel)(nil)
+)
+
+func SetOptionsFactory(factory OptionsFactory) {
+	optionsFactory = factory
+}
+
+func GetOptions() laravel.Options {
+	return optionsFactory()
+}
+
+func init() {
+	caddy.RegisterModule(Laravel{})
 }
 
 func (Laravel) CaddyModule() caddy.ModuleInfo {
@@ -30,7 +46,7 @@ func (Laravel) CaddyModule() caddy.ModuleInfo {
 }
 
 func (l *Laravel) Provision(ctx caddy.Context) error {
-	options := bootstrap.Options()
+	options := GetOptions()
 	options.Logger = ctx.Slogger()
 
 	app, err := laravel.New(options)
@@ -46,8 +62,9 @@ func (l *Laravel) Provision(ctx caddy.Context) error {
 func (l *Laravel) Cleanup() error {
 	if l.app != nil {
 		err := l.app.Close()
-
-		return fmt.Errorf("unable to close handler: %w", err)
+		if err != nil {
+			return fmt.Errorf("unable to close handler: %w", err)
+		}
 	}
 
 	return nil
@@ -62,10 +79,3 @@ func (l *Laravel) ServeHTTP(
 
 	return nil
 }
-
-var (
-	_ caddy.Module                = (*Laravel)(nil)
-	_ caddy.Provisioner           = (*Laravel)(nil)
-	_ caddy.CleanerUpper          = (*Laravel)(nil)
-	_ caddyhttp.MiddlewareHandler = (*Laravel)(nil)
-)

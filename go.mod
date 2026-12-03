@@ -7,7 +7,7 @@ ignore ./node_modules
 require (
 	github.com/caddyserver/caddy/v2 v2.11.9
 	github.com/spf13/cobra v1.10.2
-	go.laravel.com v0.1.0
+	go.laravel.com v0.1.1
 )
 
 require (
@@ -52,6 +52,7 @@ require (
 	github.com/felixge/httpsnoop v1.1.0 // indirect
 	github.com/fxamacker/cbor/v2 v2.9.4 // indirect
 	github.com/gabriel-vasile/mimetype v1.4.16 // indirect
+	github.com/gertd/go-pluralize v0.2.1 // indirect
 	github.com/go-chi/chi/v5 v5.4.0 // indirect
 	github.com/go-jose/go-jose/v3 v3.0.5 // indirect
 	github.com/go-jose/go-jose/v4 v4.1.6 // indirect

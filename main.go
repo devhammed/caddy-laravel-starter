@@ -7,9 +7,13 @@ import (
 
 	_ "github.com/caddyserver/caddy/v2/modules/standard"
 
-	_ "app/caddy"
+	caddy "app/caddy"
+
+	"app/bootstrap"
 )
 
 func main() {
+	caddy.SetOptionsFactory(bootstrap.Options)
+
 	caddycmd.Main()
 }
