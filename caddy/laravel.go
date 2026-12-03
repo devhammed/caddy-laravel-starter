@@ -28,7 +28,7 @@ func SetOptionsFactory(factory OptionsFactory) {
 	optionsFactory = factory
 }
 
-func GetOptions() laravel.Options {
+func getOptions() laravel.Options {
 	return optionsFactory()
 }
 
@@ -46,7 +46,7 @@ func (Laravel) CaddyModule() caddy.ModuleInfo {
 }
 
 func (l *Laravel) Provision(ctx caddy.Context) error {
-	options := GetOptions()
+	options := getOptions()
 	options.Logger = ctx.Slogger()
 
 	app, err := laravel.New(options)

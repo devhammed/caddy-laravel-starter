@@ -30,7 +30,7 @@ func init() {
 
 				os.Args = append([]string{originalArgs[0]}, args...)
 
-				laravel.Run(GetOptions())
+				laravel.Run(getOptions())
 			}
 		},
 	})
