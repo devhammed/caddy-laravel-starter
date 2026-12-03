@@ -8,6 +8,10 @@ import (
 	laravel "go.laravel.com"
 )
 
+var optionsFactory OptionsFactory
+
+type OptionsFactory func() laravel.Options
+
 func init() {
 	caddycmd.RegisterCommand(caddycmd.Command{
 		Name:  "laravel",
@@ -34,4 +38,10 @@ func init() {
 			}
 		},
 	})
+}
+
+func Main(factory OptionsFactory) {
+	optionsFactory = factory
+
+	caddycmd.Main()
 }
