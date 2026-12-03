@@ -10,12 +10,6 @@ import (
 	laravel "go.laravel.com"
 )
 
-type OptionsFactory func() laravel.Options
-
-type Laravel struct {
-	app *laravel.App
-}
-
 var (
 	optionsFactory OptionsFactory
 	_              caddy.Module                = (*Laravel)(nil)
@@ -24,12 +18,18 @@ var (
 	_              caddyhttp.MiddlewareHandler = (*Laravel)(nil)
 )
 
+func init() {
+	caddy.RegisterModule(Laravel{})
+}
+
+type OptionsFactory func() laravel.Options
+
 func SetOptionsFactory(factory OptionsFactory) {
 	optionsFactory = factory
 }
 
-func init() {
-	caddy.RegisterModule(Laravel{})
+type Laravel struct {
+	app *laravel.App
 }
 
 func (Laravel) CaddyModule() caddy.ModuleInfo {
