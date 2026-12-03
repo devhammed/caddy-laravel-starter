@@ -1,11 +1,17 @@
 package caddy
 
 import (
+	_ "time/tzdata"
+
 	"os"
 
-	caddycmd "github.com/caddyserver/caddy/v2/cmd"
 	"github.com/spf13/cobra"
+
 	laravel "go.laravel.com"
+
+	caddycmd "github.com/caddyserver/caddy/v2/cmd"
+
+	_ "github.com/caddyserver/caddy/v2/modules/standard"
 )
 
 var optionsFactory OptionsFactory
