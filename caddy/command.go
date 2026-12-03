@@ -19,7 +19,7 @@ func init() {
 
 			cmd.Args = cobra.ArbitraryArgs
 
-			cmd.RunE = func(cmd *cobra.Command, args []string) error {
+			cmd.Run = func(cmd *cobra.Command, args []string) {
 				if len(args) == 0 {
 					args = []string{"list"}
 				}
@@ -32,8 +32,6 @@ func init() {
 				os.Args = append([]string{originalArgs[0]}, args...)
 
 				laravel.Run(bootstrap.Options())
-
-				return nil
 			}
 		},
 	})

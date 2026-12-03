@@ -1,6 +1,7 @@
 package caddy
 
 import (
+	"fmt"
 	"net/http"
 
 	"github.com/caddyserver/caddy/v2"
@@ -34,7 +35,7 @@ func (l *Laravel) Provision(ctx caddy.Context) error {
 
 	app, err := laravel.New(options)
 	if err != nil {
-		return err
+		return fmt.Errorf("unable to provision handler: %w", err)
 	}
 
 	l.app = app
@@ -44,7 +45,9 @@ func (l *Laravel) Provision(ctx caddy.Context) error {
 
 func (l *Laravel) Cleanup() error {
 	if l.app != nil {
-		return l.app.Close()
+		err := l.app.Close()
+
+		return fmt.Errorf("unable to close handler: %w", err)
 	}
 
 	return nil
