@@ -1,11 +1,18 @@
 package main
 
 import (
-	caddy "app/caddy"
+	_ "time/tzdata"
+
+	caddycmd "github.com/caddyserver/caddy/v2/cmd"
+	caddylaravel "github.com/devhammed/caddy-laravel"
+
+	_ "github.com/caddyserver/caddy/v2/modules/standard"
 
 	"app/bootstrap"
 )
 
 func main() {
-	caddy.Run(bootstrap.Options)
+	caddylaravel.SetOptionsFactory(bootstrap.Options)
+
+	caddycmd.Main()
 }
