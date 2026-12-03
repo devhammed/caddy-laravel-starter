@@ -7,5 +7,5 @@ import (
 )
 
 func main() {
-	caddy.Main(bootstrap.Options)
+	caddy.Run(bootstrap.Options)
 }

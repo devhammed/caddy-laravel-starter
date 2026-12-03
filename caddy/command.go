@@ -46,8 +46,12 @@ func init() {
 	})
 }
 
-func Main(factory OptionsFactory) {
+func SetOptionsFactory(factory OptionsFactory) {
 	optionsFactory = factory
+}
+
+func Run(factory OptionsFactory) {
+	SetOptionsFactory(factory)
 
 	caddycmd.Main()
 }
