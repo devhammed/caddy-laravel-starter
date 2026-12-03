@@ -10,22 +10,8 @@ import (
 	laravel "go.laravel.com"
 )
 
-var (
-	optionsFactory OptionsFactory
-	_              caddy.Module                = (*Laravel)(nil)
-	_              caddy.Provisioner           = (*Laravel)(nil)
-	_              caddy.CleanerUpper          = (*Laravel)(nil)
-	_              caddyhttp.MiddlewareHandler = (*Laravel)(nil)
-)
-
 func init() {
 	caddy.RegisterModule(Laravel{})
-}
-
-type OptionsFactory func() laravel.Options
-
-func SetOptionsFactory(factory OptionsFactory) {
-	optionsFactory = factory
 }
 
 type Laravel struct {
@@ -75,3 +61,10 @@ func (l *Laravel) ServeHTTP(
 
 	return nil
 }
+
+var (
+	_ caddy.Module                = (*Laravel)(nil)
+	_ caddy.Provisioner           = (*Laravel)(nil)
+	_ caddy.CleanerUpper          = (*Laravel)(nil)
+	_ caddyhttp.MiddlewareHandler = (*Laravel)(nil)
+)
