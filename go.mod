@@ -7,7 +7,7 @@ ignore ./node_modules
 require (
 	github.com/caddyserver/caddy/v2 v2.11.9
 	github.com/devhammed/caddy-laravel v0.1.1
-	go.laravel.com v0.3.0
+	go.laravel.com v0.4.0
 )
 
 require (
